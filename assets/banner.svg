@@ -1,0 +1,70 @@
+<svg width="1200" height="320" viewBox="0 0 1200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="chassisDots" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#181816" fill-opacity="0.06"/>
+    </pattern>
+    <pattern id="grilleDots" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="2.5" cy="2.5" r="1.35" fill="#181816" fill-opacity="0.18"/>
+    </pattern>
+    <pattern id="lcdMatrix" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#B7D3A8" fill-opacity="0.16"/>
+    </pattern>
+  </defs>
+
+  <!-- Outer stone cream chassis -->
+  <rect width="1200" height="320" rx="18" fill="#ECEAE4"/>
+  <rect width="1200" height="320" rx="18" fill="url(#chassisDots)"/>
+  <rect x="1.5" y="1.5" width="1197" height="317" rx="16.5" stroke="#B8B3A6" stroke-width="3"/>
+
+  <!-- Top machined rail -->
+  <line x1="40" y1="62" x2="1160" y2="62" stroke="#C9C5BA" stroke-width="1.5"/>
+
+  <!-- Left tiny corner LED & unit label -->
+  <circle cx="52" cy="36" r="5" fill="#2E9B52"/>
+  <text x="68" y="41" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" letter-spacing="2.2" fill="#58554E">UNIT: AL-01 // OFFLINE</text>
+
+  <!-- Right top recessed LCD readout -->
+  <rect x="760" y="20" width="398" height="30" rx="5" fill="#1B1E1A" stroke="#333731" stroke-width="1.5"/>
+  <rect x="761" y="21" width="396" height="28" rx="4" fill="url(#lcdMatrix)"/>
+  <circle cx="780" cy="35" r="3.5" fill="#4ADE80"/>
+  <text x="794" y="39" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="1.6" fill="#B7D3A8">FFMPEG:8.1  ·  PDF:RDY  ·  </text>
+  <text x="1028" y="39" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.6" fill="#F2541B">100% LOCAL</text>
+
+  <!-- Right speaker grille panel -->
+  <rect x="930" y="96" width="228" height="148" rx="8" fill="#DFDCD4" stroke="#C9C5BA" stroke-width="1.5"/>
+  <rect x="944" y="110" width="200" height="120" rx="4" fill="url(#grilleDots)"/>
+
+  <!-- Right keycap decor row -->
+  <rect x="930" y="260" width="68" height="30" rx="5" fill="#F2541B" stroke="#B53609" stroke-width="1.5"/>
+  <text x="964" y="280" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="#FFFBF7">RUN</text>
+  <rect x="1010" y="260" width="68" height="30" rx="5" fill="#F6F4EF" stroke="#A8A397" stroke-width="1.5"/>
+  <text x="1044" y="280" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1" fill="#58554E">PDF</text>
+  <rect x="1090" y="260" width="68" height="30" rx="5" fill="#F6F4EF" stroke="#A8A397" stroke-width="1.5"/>
+  <text x="1124" y="280" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1" fill="#58554E">MP4</text>
+
+  <!-- Brand badge -->
+  <rect x="44" y="102" width="54" height="54" rx="12" fill="#F2541B"/>
+  <rect x="44.75" y="102.75" width="52.5" height="52.5" rx="11.25" stroke="#B53609" stroke-width="1.5"/>
+  <circle cx="71" cy="129" r="14" stroke="#FFFBF7" stroke-width="3.5"/>
+  <circle cx="71" cy="129" r="4.5" fill="#ECEAE4"/>
+
+  <!-- Main Wordmark -->
+  <text x="118" y="148" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="68" font-weight="800" letter-spacing="4" fill="#181816">ALLOY</text>
+
+  <!-- Tagline -->
+  <text x="46" y="198" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="600" fill="#2E2D29">Convert any file. Completely offline.</text>
+  <text x="46" y="229" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" letter-spacing="0.4" fill="#68645B">MP4 ↔ MP3 (Black Screen)  ·  PDF ↔ JPG / PNG  ·  Images → PDF  ·  Zero Uploads</text>
+
+  <!-- Bottom format pills -->
+  <rect x="46" y="256" width="84" height="28" rx="4" fill="#F6F4EF" stroke="#A8A397" stroke-width="1.2"/>
+  <text x="88" y="274" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#181816">OFFLINE</text>
+
+  <rect x="142" y="256" width="96" height="28" rx="4" fill="#F6F4EF" stroke="#A8A397" stroke-width="1.2"/>
+  <text x="190" y="274" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#181816">NO LIMITS</text>
+
+  <rect x="250" y="256" width="118" height="28" rx="4" fill="#F6F4EF" stroke="#A8A397" stroke-width="1.2"/>
+  <text x="309" y="274" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#181816">LIGHTWEIGHT</text>
+
+  <rect x="380" y="256" width="128" height="28" rx="4" fill="#1B1E1A" stroke="#333731" stroke-width="1.2"/>
+  <text x="444" y="274" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#B7D3A8">MIT LICENSE</text>
+</svg>
