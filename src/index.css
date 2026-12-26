@@ -1,0 +1,374 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Light Stone / Matte Cream Chassis (TE / Braun) */
+  --bg-chassis: #ECEAE4;
+  --bg-panel: #F4F2ED;
+  --bg-recessed: #DFDCD4;
+  --bg-hover: rgba(24, 24, 22, 0.045);
+  --bg-active: #E5E2DA;
+
+  --bg-lcd: #1B1E1A;
+  --lcd-text: #B7D3A8;
+  --lcd-dim: #6C7D63;
+  --lcd-border: #333731;
+
+  --border: #C9C5BA;
+  --border-strong: #A8A397;
+
+  --ink: #181816;
+  --ink-muted: #58554E;
+  --ink-dim: #858178;
+
+  --signal: #F2541B;
+  --signal-hover: #FF652C;
+  --signal-pressed: #D94412;
+  --signal-soft: rgba(242, 84, 27, 0.12);
+  --signal-lip: #B53609;
+
+  --led-green: #2E9B52;
+  --led-amber: #E08A0D;
+  --led-red: #D63A2E;
+
+  --key-bg: #F6F4EF;
+  --key-bg-hover: #FFFFFF;
+  --key-lip: #B8B3A6;
+  --key-specular: rgba(255, 255, 255, 0.85);
+
+  --grille-dot: rgba(24, 24, 22, 0.22);
+  --shadow-popover: 0 10px 28px -8px rgba(24, 24, 22, 0.22), 0 0 0 1px #A8A397;
+
+  --font-sans: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* TX-6 Charcoal Field Edition */
+  --bg-chassis: #1C1C1A;
+  --bg-panel: #242421;
+  --bg-recessed: #141412;
+  --bg-hover: rgba(242, 240, 234, 0.05);
+  --bg-active: #2E2E2A;
+
+  --bg-lcd: #0F120E;
+  --lcd-text: #B7D3A8;
+  --lcd-dim: #5A6B53;
+  --lcd-border: #2C302A;
+
+  --border: #383833;
+  --border-strong: #505049;
+
+  --ink: #F2F0EA;
+  --ink-muted: #ABA89E;
+  --ink-dim: #79766D;
+
+  --signal: #F2541B;
+  --signal-hover: #FF652C;
+  --signal-pressed: #D94412;
+  --signal-soft: rgba(242, 84, 27, 0.16);
+  --signal-lip: #8E2806;
+
+  --led-green: #38B360;
+  --led-amber: #F09C1E;
+  --led-red: #E84B3E;
+
+  --key-bg: #2C2C28;
+  --key-bg-hover: #353530;
+  --key-lip: #0F0F0D;
+  --key-specular: rgba(255, 255, 255, 0.08);
+
+  --grille-dot: rgba(242, 240, 234, 0.16);
+  --shadow-popover: 0 14px 36px -8px rgba(0, 0, 0, 0.65), 0 0 0 1px #505049;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  body {
+    background-color: var(--bg-chassis);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    user-select: none;
+  }
+
+  input,
+  textarea,
+  select {
+    user-select: text;
+  }
+
+  code,
+  kbd,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  * {
+    border-color: var(--border);
+  }
+}
+
+/* Native frameless window drag regions */
+.app-drag {
+  -webkit-app-region: drag;
+}
+
+.app-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Subtle matte hardware grain on chassis */
+.hw-chassis {
+  background-color: var(--bg-chassis);
+  background-image:
+    radial-gradient(rgba(0, 0, 0, 0.018) 1px, transparent 0);
+  background-size: 4px 4px;
+}
+
+/* Physical tactile keycap button */
+.hw-key {
+  background-color: var(--key-bg);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    inset 0 1px 0 var(--key-specular),
+    0 2px 0 var(--key-lip);
+  transition: transform 0.07s ease, box-shadow 0.07s ease, background-color 0.12s ease;
+}
+
+.hw-key:hover:not(:disabled) {
+  background-color: var(--key-bg-hover);
+}
+
+.hw-key:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12), 0 0 0 var(--key-lip);
+}
+
+.hw-key:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Signal-orange physical trigger button */
+.hw-key-signal {
+  background-color: var(--signal);
+  color: #FFFBF7;
+  border: 1px solid var(--signal-lip);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 2px 0 var(--signal-lip);
+  transition: transform 0.07s ease, box-shadow 0.07s ease, background-color 0.12s ease;
+}
+
+.hw-key-signal:hover:not(:disabled) {
+  background-color: var(--signal-hover);
+}
+
+.hw-key-signal:active:not(:disabled) {
+  background-color: var(--signal-pressed);
+  transform: translateY(2px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), 0 0 0 var(--signal-lip);
+}
+
+.hw-key-signal:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Recessed dark OLED/LCD dot-matrix status readout */
+.hw-lcd {
+  position: relative;
+  background-color: var(--bg-lcd);
+  color: var(--lcd-text);
+  border: 1px solid var(--lcd-border);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.72),
+    inset 0 0 10px rgba(183, 211, 168, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.55);
+  background-image:
+    radial-gradient(rgba(183, 211, 168, 0.2) 0.75px, transparent 0.75px),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.22) 0px,
+      rgba(0, 0, 0, 0.22) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  background-size: 3px 3px, 100% 3px;
+  font-family: var(--font-mono);
+  text-shadow: 0 0 6px rgba(183, 211, 168, 0.45);
+}
+
+[data-theme='dark'] .hw-lcd {
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.85),
+    inset 0 0 12px rgba(183, 211, 168, 0.1),
+    0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+@keyframes hw-lcd-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+.hw-lcd-bar {
+  animation: hw-lcd-pulse 1.6s ease-in-out infinite;
+}
+
+/* Perforated speaker grille pattern */
+.hw-grille {
+  background-image: radial-gradient(var(--grille-dot) 1.15px, transparent 1.15px);
+  background-size: 5px 5px;
+}
+
+/* Physical inset LED dot */
+.hw-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  border: 1px solid rgba(0, 0, 0, 0.28);
+  flex-shrink: 0;
+}
+
+.hw-led-green {
+  background-color: var(--led-green);
+  box-shadow: 0 0 6px rgba(46, 155, 82, 0.65);
+}
+
+.hw-led-amber {
+  background-color: var(--led-amber);
+  box-shadow: 0 0 6px rgba(224, 138, 13, 0.65);
+}
+
+.hw-led-red {
+  background-color: var(--led-red);
+  box-shadow: 0 0 6px rgba(214, 58, 46, 0.65);
+}
+
+.hw-led-signal {
+  background-color: var(--signal);
+  box-shadow: 0 0 6px rgba(242, 84, 27, 0.7);
+}
+
+.hw-led-off {
+  background-color: var(--border-strong);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.25);
+}
+
+/* Mixing console fader slider */
+input[type='range'].hw-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--bg-recessed);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);
+  outline: none;
+}
+
+input[type='range'].hw-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 20px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--ink) 0%,
+    var(--ink) 43%,
+    #FFFFFF 43%,
+    #FFFFFF 57%,
+    var(--ink) 57%,
+    var(--ink) 100%
+  );
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+  transition: transform 0.08s ease;
+}
+
+input[type='range'].hw-slider::-webkit-slider-thumb:hover {
+  background: linear-gradient(
+    90deg,
+    var(--signal) 0%,
+    var(--signal) 43%,
+    #FFFBF7 43%,
+    #FFFBF7 57%,
+    var(--signal) 57%,
+    var(--signal) 100%
+  );
+}
+
+input[type='range'].hw-slider::-webkit-slider-thumb:active {
+  transform: translateY(1px);
+}
+
+/* Popover card */
+.hw-popover {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-popover);
+}
+
+/* Monospace keycap badge */
+.kbd-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 17px;
+  min-width: 17px;
+  padding: 0 4px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink-muted);
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 0 var(--border-strong);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp hardware scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-recessed);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 1px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
